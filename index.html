@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car World</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-pink-200">
+    <section class="flex">
+      
+        <form class="w-130 mx-auto bg-purple-300 p-5 m-5 rounded">
+            <h1 class="text-red-500 text-center text-2xl text-bold py-5">Enter Car Details</h1>
+            <div class="mb-5">
+                <label for="id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Car Brand</label>
+                <input type="text" id="carbrand"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="Enter car name" required />
+            </div>
+            <div class="mb-5">
+                <label for="id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Price</label>
+                <input type="number" id="carprice"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="Enter the price" required />
+            </div>
+            <div class="mb-5">
+                <label for="id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Key</label>
+                <input type="number" id="carkey"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="Enter the key" required />
+            </div>
+            <button type="button"
+                 class="w-full py-2 rounded-md bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold hover:opacity-90 transition duration-300"
+                onclick="store()">Store Records</button>
+
+        </form>
+        
+        <form class="w-100 mx-auto bg-purple-300 p-5 m-5 rounded">
+            <h1 class="text-red-500 text-center text-2xl text-bold py-5">Enter Key to retrieve item</h1>
+            <div class="mb-5">
+                <label for="id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Key
+                </label>
+                <input type="number" id="searchkey"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="key " required />
+            </div>
+            <button type="button"
+                class="w-full py-2 rounded-md bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold hover:opacity-90 transition duration-300"
+                onclick="search()">Retrieve Records</button>
+            <div id="searchResult" class="mt-4 text-gray-700 dark:text-gray-300 text-sm"></div>
+        </form>
+        
+        <form class="w-100 mx-auto bg-purple-300 p-5 m-5 rounded">
+            <h1 class="text-red-500 text-center text-2xl text-bold py-5">Enter Key to delete item</h1>
+            <div class="mb-5">
+                <label for="id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">key
+                </label>
+                <input type="number" id="removekey"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="key " required />
+            </div>
+            <button type="button"
+                 class="w-full py-2 rounded-md bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold hover:opacity-90 transition duration-300"
+                onclick="remove()">Remove Records</button>
+            <div id="removeResult" class="mt-4 text-gray-700 dark:text-gray-300 text-sm"></div>
+        </form>
+    </section>
+    
+    <button type="button"
+        class="w-full py-2 rounded-md bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold hover:opacity-90 transition duration-300"
+        onclick="removeAll()">Remove All Records</button>
+    <div id="removeAllResult" class="mt-4 text-gray-700 dark:text-gray-300 text-sm"></div>
+    <script>
+
+        function store() {
+            const carDetails = {
+                carBrand: carbrand.value,
+                carPrice: carprice.value,
+                carKey: carkey.value
+            };
+
+            if (carDetails.carBrand == "" || carDetails.carPrice == "" || carDetails.carKey == "") {
+                alert("Please fill the form");
+            } else {
+                if (localStorage.getItem(carDetails.carKey)) {
+                    alert("Car already exists..");
+                } else {
+                    localStorage.setItem(carDetails.carKey, JSON.stringify(carDetails));
+                    alert("Records added successfully");
+                }
+            }
+        }
+
+        function search() {
+            let searchKey = searchkey.value;
+            let searchResult = document.getElementById('searchResult');
+
+            if (localStorage.getItem(searchKey)) {
+                let cars = JSON.parse(localStorage.getItem(searchKey));
+                searchResult.innerHTML = `<div class="p-4 border rounded-lg bg-gray-50 dark:bg-gray-700 shadow">
+            <p><strong>Car :</strong> ${cars.carBrand}</p>
+            <p><strong>Price:</strong> ${cars.carPrice}</p>
+            <p><strong>Key:</strong> ${cars.carKey}</p>
+        </div>`;
+            } else {
+                searchResult.innerHTML = `<div class="p-4 border rounded-lg bg-gray-50 dark:bg-gray-700 shadow">
+            <p><strong>Car Not Found</strong></p>
+        </div>`;
+            }
+        }
+
+
+        function remove() {
+            let removeKey = removekey.value;
+            let removeResult = document.getElementById('removeResult');
+
+            if (localStorage.getItem(removeKey)) {
+                localStorage.removeItem(removeKey);
+                alert("Record deleted successfully");
+                removeResult.innerHTML = `<div class="p-4 border rounded-lg bg-gray-50 dark:bg-gray-700 shadow">
+                <p><strong>Record with key ${removeKey} deleted.</strong></p>
+                </div>`;
+            } else {
+                removeResult.innerHTML = `<div class="p-4 border rounded-lg bg-gray-50 dark:bg-gray-700 shadow">
+                <p><strong>No record found with that key</strong></p>`
+                
+            }
+        }
+        function removeAll() {
+            localStorage.clear();
+            alert("All records have been deleted");
+            document.getElementById('removeAllResult').innerHTML = "";
+        }
+
+    </script>
+</body>
+
+</html>
